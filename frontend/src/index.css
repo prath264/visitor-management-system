@@ -1,0 +1,158 @@
+/* Layer order must be declared before Tailwind's import; Astryx lives in its own layers (see astryx-brand.css). */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import 'tailwindcss';
+@import './astryx-brand.css';
+
+/*
+  Design tokens. Colours are placeholders until Acme brand values are confirmed.
+  Font: Urbanist (same as acme.example), bundled via @fontsource so nothing loads
+  from the internet (supports air-gapped deployments).
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /*
+    Acme logo colours, sampled from the logo by Prath. PROVISIONAL: not verified against the Figma file or an
+    official brand document (the logo designer says the logo has 6 colours; this list has 7). Use for fills, icons
+    and bars only. For words use the darker text tokens below (the raw colours fail WCAG AA as small text on white).
+    green = positive / selected KPI, lime = secondary highlight, purple = selected category, red = overdue / critical,
+    orange = pending / attention, yellow = warning, blue = information / secondary action.
+  */
+  --brand-green:#80c493;
+  --brand-lime:#b2d45a;
+  --brand-purple:#947dbb;
+  --brand-red:#eb6870;
+  --brand-orange:#ed985b;
+  --brand-yellow:#efc45b;
+  --brand-blue:#65b5dd;
+  /* Aqua Line identity. #059DB2 is verified (acme.example primary button); the light and border values are Prath's. */
+  --vams-aqua: #059db2;
+  --vams-aqua-light: #eaf8fa;
+  --vams-aqua-border: #a9dce3;
+  /* Shapes (acme.example: cards 20px, buttons and inputs 10px). Applied to the Host Dashboard first. */
+  --radius-card: 20px;
+  --radius-control: 10px;
+  --background: #f8f8f8;       /* acme.example page background */
+  --foreground: #414552;       /* acme.example body text */
+  --card: #ffffff;
+  --card-foreground: #414552;
+  --muted: #eef3f5;
+  --muted-foreground: #5b6b74;
+  --border: #e5e7eb;
+  --primary: var(--vams-aqua); /* fills, icons, borders, charts */
+  --primary-strong: #037a8a;   /* hover state */
+  --primary-text: #037a8a;     /* small teal text on light backgrounds (passes WCAG AA) */
+  --primary-soft: var(--vams-aqua-light);
+  --primary-foreground: #ffffff;
+  --navy: #1a1f36;             /* acme.example headings */
+  --danger: #c4040f;           /* errors and destructive actions */
+  --success: #237a45;
+  --success-soft: #e6f5ec;
+  --warning: #b84d00;
+  --warning-soft: #fdeee0;
+  --info: #0e6e9f;
+  --info-soft: #e3f3fb;
+  --ring: #059db2;
+  --header-line: var(--vams-aqua-border); /* light aqua outline */
+}
+
+.dark {
+  /* Matched to the Acme website's dark mode (sampled 2026-12-01). */
+  --background: #3c3a35;       /* warm charcoal page */
+  --foreground: #f2f2f3;
+  --card: #2a2c38;             /* slate card / header surface */
+  --card-foreground: #f2f2f3;
+  --muted: #373946;            /* raised box (logo box, chips) */
+  --muted-foreground: #b5b5b7;
+  --border: #454545;
+  --primary: #059db2;          /* same brand teal as light mode */
+  --primary-strong: #0bb3ca;
+  --primary-text: #4fcbdc;
+  --primary-soft: #34384f;     /* selected / tile fill */
+  --primary-foreground: #ffffff;
+  --navy: #f2f2f3;
+  --danger: #ff4d4f;
+  --success: #4cc77f;
+  --success-soft: #1f3a2c;
+  --warning: #f0a640;
+  --warning-soft: #3d3222;
+  --info: #6fb3f0;
+  --info-soft: #23324a;
+  --ring: #059db2;
+  --header-line: #3d7ea7;      /* blue header outline */
+}
+
+@theme {
+  --text-xs: calc(0.75rem * var(--text-scale));
+  --text-sm: calc(0.875rem * var(--text-scale));
+  --text-base: calc(1rem * var(--text-scale));
+  --text-lg: calc(1.125rem * var(--text-scale));
+  --text-xl: calc(1.25rem * var(--text-scale));
+  --text-2xl: calc(1.5rem * var(--text-scale));
+  --text-3xl: calc(1.875rem * var(--text-scale));
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-text: var(--primary-text);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-navy: var(--navy);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+  --color-header-line: var(--header-line);
+  --font-sans: 'Urbanist Variable', 'Urbanist', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/*
+  A- / A / +A in the header set data-text-size on <html>. Only text sizes scale
+  (via --text-scale below); spacing, cards, images and borders stay fixed,
+  the same way the Acme website behaves. The root font size never changes.
+*/
+html { font-size: 16px; --text-scale: 1; }
+html[data-text-size='sm'] { --text-scale: 0.92; }
+html[data-text-size='lg'] { --text-scale: 1.1; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 500;           /* Urbanist runs light; acme.example uses 500 for body text */
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/*
+  Page plan v3.1 rule: no visible scroll bars anywhere (web, PWA, guard app), including tables, side panels,
+  dialogs and dropdowns. Content still scrolls by wheel, touch, trackpad and keyboard. Unlayered so it wins.
+*/
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

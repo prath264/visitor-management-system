@@ -1,0 +1,4 @@
+# Shell scripts and git hooks must keep LF endings, even on Windows checkouts.
+*.sh text eol=lf
+.husky/* text eol=lf
+Makefile text eol=lf

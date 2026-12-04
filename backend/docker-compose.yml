@@ -1,0 +1,29 @@
+# Local development only: PostgreSQL (with pgvector) + the API. Not for staging or prod.
+# Start:   docker compose up -d db
+# Migrate: docker compose run --rm api alembic upgrade head      (only after approval)
+# Seed:    docker compose run --rm api python -m app.scripts.seed_dev
+# Run:     docker compose up api
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: vams
+      POSTGRES_PASSWORD: vams-local-dev
+      POSTGRES_DB: vams
+    ports: ["5432:5432"]
+    volumes: [vams_pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vams"]
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    environment:
+      VAMS_APP_ENV: dev
+      VAMS_AUTH_MODE: dev
+      VAMS_DATABASE_URL: postgresql+psycopg://vams:vams-local-dev@db:5432/vams
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  vams_pg:

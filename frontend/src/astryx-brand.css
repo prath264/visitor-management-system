@@ -1,0 +1,11 @@
+/*
+  Acme brand on top of the Astryx neutral theme. Unlayered, so it wins over
+  the Astryx layers. Teal fills use #059DB2; Astryx picks readable text on it.
+  Urbanist stays the font, same as the rest of the app.
+*/
+[data-astryx-theme] {
+  --color-accent: light-dark(#059db2, #059db2);
+  --color-accent-muted: light-dark(#e1f4f7, #34384f);
+  --font-family-body: var(--font-sans);
+  --font-family-heading: var(--font-sans);
+}
